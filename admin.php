@@ -10,14 +10,14 @@ if(!isset($_SESSION['admin'])){
 /* ================= DASHBOARD ================= */
 
 // Total Students
-$total = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM students"))['total'];
+$total = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM student_registration"))['total'];
 
 // Active Users
 $today = date("Y-m-d");
-$active = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM students WHERE expiry_date >= '$today'"))['total'];
+$active = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM student_registration WHERE expiry_date >= '$today'"))['total'];
 
 // Expired Users
-$expired = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM students WHERE expiry_date < '$today'"))['total'];
+$expired = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM student_registration WHERE expiry_date < '$today'"))['total'];
 
 // Monthly Revenue
 $month = date("m");
@@ -25,7 +25,7 @@ $year = date("Y");
 
 $revenue = mysqli_fetch_assoc(mysqli_query($conn,
 "SELECT SUM(plan + registration_fee + security_deposit) as total 
- FROM students 
+ FROM student_registration
  WHERE MONTH(created_at)='$month' AND YEAR(created_at)='$year'"
 ))['total'];
 
@@ -133,7 +133,7 @@ body{
 <tbody>
 
 <?php
-$result = mysqli_query($conn, "SELECT * FROM students ORDER BY id DESC");
+$result = mysqli_query($conn, "SELECT * FROM student_registration ORDER BY id DESC");
 
 while($row = mysqli_fetch_assoc($result)){
 ?>
@@ -195,7 +195,7 @@ while($row = mysqli_fetch_assoc($result)){
 <tbody>
 
 <?php
-$renew = mysqli_query($conn, "SELECT * FROM renewals ORDER BY id DESC");
+$renew = mysqli_query($conn, "SELECT * FROM renewal ORDER BY id DESC");
 
 while($r = mysqli_fetch_assoc($renew)){
 ?>

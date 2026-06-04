@@ -8,7 +8,7 @@ if(!isset($_GET['id'])){
 $id = intval($_GET['id']); // 🔐 security
 
 // Get student data
-$result = mysqli_query($conn, "SELECT * FROM students WHERE id=$id");
+$result = mysqli_query($conn, "SELECT * FROM student_registration WHERE id=$id");
 
 if(mysqli_num_rows($result) == 0){
     die("User not found");
@@ -32,7 +32,7 @@ if(!empty($data['expiry_date']) && $data['expiry_date'] >= $today){
 
 // ===== UPDATE =====
 $update = mysqli_query($conn, "
-    UPDATE students 
+    UPDATE student_registration
     SET status='Approved', expiry_date='$new_expiry' 
     WHERE id=$id
 ");

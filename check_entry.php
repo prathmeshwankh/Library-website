@@ -3,7 +3,7 @@ include 'db.php';
 
 $phone = $_POST['phone'];
 
-$data = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM students WHERE phone='$phone'"));
+$data = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM student_registration WHERE phone='$phone'"));
 
 if($data){
 

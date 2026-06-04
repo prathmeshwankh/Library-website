@@ -2,7 +2,7 @@
 include 'db.php';
 
 $id = $_GET['id'];
-$data = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM students WHERE id=$id"));
+$data = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM student_registration WHERE id=$id"));
 ?>
 
 <form action="update.php" method="POST">

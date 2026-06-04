@@ -2,7 +2,7 @@
 include 'db.php';
 
 // Get all active users
-$result = mysqli_query($conn, "SELECT name, phone FROM students");
+$result = mysqli_query($conn, "SELECT name, phone FROM student_registration");
 
 while($row = mysqli_fetch_assoc($result)){
 

@@ -8,12 +8,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $message = $_POST['message'];
     $rating = $_POST['rating'];
 
-    $sql = "INSERT INTO feedback (name, phone, message, rating)
-            VALUES ('$name','$phone','$message','$rating')";
+    $sql = "INSERT INTO feedbacks (name, phone, rating, message)
+            VALUES ('$name', '$phone', '$rating', '$message')";
 
     if(mysqli_query($conn, $sql)){
 
-        // WhatsApp message (optional)
         $msg = "📝 New Feedback%0A%0A"
              . "👤 Name: $name%0A"
              . "📱 Phone: $phone%0A"
@@ -26,7 +25,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         </script>";
 
     } else {
-        echo "Error: " . mysqli_error($conn);
+        echo 'Error: ' . mysqli_error($conn);
     }
 }
 ?>

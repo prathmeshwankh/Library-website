@@ -22,7 +22,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     }
 
     // ================= GET LATEST USER =================
-    $res = mysqli_query($conn, "SELECT * FROM students WHERE phone='$phone' ORDER BY id DESC LIMIT 1");
+    $res = mysqli_query($conn, "SELECT * FROM student_registration WHERE phone='$phone' ORDER BY id DESC LIMIT 1");
 
     if(mysqli_num_rows($res) == 0){
         echo "<script>alert('User not found. Please register first'); window.location='index.php#register';</script>";
@@ -58,7 +58,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     }
 
     // ================= INSERT RENEW =================
-    $query = "INSERT INTO renewals (name, phone, plan, payment_proof, status)
+    $query = "INSERT INTO renewal (name, phone, plan, payment_proof, status)
               VALUES ('$name','$phone','$plan','$fileName','Pending')";
 
     $result = mysqli_query($conn, $query);

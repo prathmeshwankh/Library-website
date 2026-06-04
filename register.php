@@ -16,7 +16,7 @@ if(!preg_match('/^[6-9][0-9]{9}$/', $phone)){
 }
 
 /* 🚫 DUPLICATE CHECK */
-$check = mysqli_query($conn, "SELECT * FROM students WHERE phone='$phone' ORDER BY id DESC LIMIT 1");
+$check = mysqli_query($conn, "SELECT * FROM student_registration WHERE phone='$phone' ORDER BY id DESC LIMIT 1");
 
 if(mysqli_num_rows($check) > 0){
 
@@ -43,7 +43,7 @@ if(mysqli_num_rows($check) > 0){
 
 /* 💺 SEAT LIMIT */
 $maxSeats = 100;
-$countQuery = mysqli_query($conn, "SELECT COUNT(*) as total FROM students");
+$countQuery = mysqli_query($conn, "SELECT COUNT(*) as total FROM student_registration");
 $data = mysqli_fetch_assoc($countQuery);
 
 if($data['total'] >= $maxSeats){
@@ -61,7 +61,7 @@ move_uploaded_file($tmp, "uploads/".$payment);
 $registration = 100;
 $security = 1000;
 
-$sql = "INSERT INTO students 
+$sql = "INSERT INTO student_registration
 (name, phone, email, plan, address, payment_proof, registration_fee, security_deposit, status)
 VALUES 
 ('$name','$phone','$email','$plan','$address','$payment','$registration','$security','Pending')";

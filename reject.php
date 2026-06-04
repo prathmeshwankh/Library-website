@@ -6,7 +6,7 @@ $phone = $_GET['phone'];
 $name = $_GET['name'];
 
 // Update status
-mysqli_query($conn, "UPDATE students SET status='Rejected' WHERE id='$id'");
+mysqli_query($conn, "UPDATE student_registration SET status='Rejected' WHERE id='$id'");
 
 // WhatsApp message
 $msg = "❌ Your Request has been Rejected%0A%0A"

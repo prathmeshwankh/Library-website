@@ -10,7 +10,7 @@ $phone = $data['phone'];
 $name = $data['name'];
 
 // Update status
-mysqli_query($conn, "UPDATE renewals SET status='Rejected' WHERE id=$id");
+mysqli_query($conn, "UPDATE renewal SET status='Rejected' WHERE id=$id");
 
 // Message
 $msg = "Hello $name,\n\nYour renewal request has been rejected.\nPlease contact admin.\n\nStudy Point Library";

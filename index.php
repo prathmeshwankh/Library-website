@@ -343,12 +343,32 @@
 
         <?php
         include 'db.php';
-        $count = mysqli_fetch_assoc(mysqli_query($conn,"SELECT COUNT(*) as t FROM students"))['t'];
-        $available = 100 - $count;
+       $result = mysqli_query($conn, "SELECT COUNT(*) as t FROM student_registration");
+
+if (!$result) {
+    die("MySQL Error: " . mysqli_error($conn));
+}
+
+$row = mysqli_fetch_assoc($result);
+$count = $row['t'];
         ?>
 
         <div class="seat-box">
-            🎟️ Available Seats: <span><?php echo $available; ?></span>
+            🎟️ Available Seats: <span><?php
+include 'db.php';
+
+$available = 100; // default value
+
+$result = mysqli_query($conn, "SELECT COUNT(*) as t FROM student_registration");
+
+if ($result) {
+    $row = mysqli_fetch_assoc($result);
+    $count = $row['t'];
+    $available = 100 - $count;
+} else {
+    echo "Database Error: " . mysqli_error($conn);
+}
+?></span>
         </div>
 
         <br><br>

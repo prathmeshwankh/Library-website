@@ -8,7 +8,7 @@ $email = $_POST['email'];
 $plan = $_POST['plan'];
 $address = $_POST['address'];
 
-mysqli_query($conn, "UPDATE students SET 
+mysqli_query($conn, "UPDATE student_registration SET 
 name='$name',
 phone='$phone',
 email='$email',
